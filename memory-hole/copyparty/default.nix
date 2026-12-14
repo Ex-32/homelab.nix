@@ -151,6 +151,15 @@ in {
               path = "/mnt/bookorbit";
               access = admin-only;
             };
+            # anonymous get-only: direct file links work, no folder
+            # browsing; admin keeps full rights
+            "/public" = {
+              path = copyparty-dir + "/public";
+              access = {
+                g = "*";
+                A = ["admin"];
+              };
+            };
           };
 
           openFilesLimit = 8192;
