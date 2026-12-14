@@ -114,17 +114,25 @@ in {
           pkgs.nodejs
           pkgs.ripgrep
           pkgs.tree
+          pkgs.sqlite
+          pkgs.zip
+          pkgs.unzip
+          pkgs.xz
+          pkgs.gzip
+          pkgs.zstd
+          pkgs.gnutar
           python
 
           # tui tools
           pkgs.htop
           pkgs.lazygit
           pkgs.neovim
-    
-          # term multplexers 
+
+          # term multplexers
           pkgs.herdr
           pkgs.zellij
-          
+          pkgs.tmux
+
           # agentic tooling
           omp
           pkgs.beads
