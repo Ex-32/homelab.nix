@@ -12,6 +12,7 @@
   services.cloudflared = let
     routes = {
       "books.catgirl.red" = "bookorbit";
+      "copyparty.catgirl.red" = "copyparty";
       "jellyfin.catgirl.red" = "jellyfin";
     };
 
