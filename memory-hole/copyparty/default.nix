@@ -101,7 +101,6 @@ in {
             ah-salt = "hF4k5efWkpST0tKN9df5NMOk";
             log-badpwd = 1;
 
-            fk = 8;
             re-maxage = 3600;
             e2dsa = true;
             e2ts = true;
@@ -129,27 +128,43 @@ in {
 
               flags = {
                 dedup = true;
+                fk = 8;
               };
             };
             "/samba" = {
               path = "/mnt/samba";
               access = admin-only;
+              flags = {
+                fk = 8;
+              };
             };
             "/jellyfin" = {
               path = "/mnt/jellyfin";
               access = admin-only;
+              flags = {
+                fk = 8;
+              };
             };
             "/stash" = {
               path = "/mnt/stash";
               access = admin-only;
+              flags = {
+                fk = 8;
+              };
             };
             "/pi-home" = {
               path = "/mnt/pi/home";
               access = admin-only;
+              flags = {
+                fk = 8;
+              };
             };
             "/bookorbit" = {
               path = "/mnt/bookorbit";
               access = admin-only;
+              flags = {
+                fk = 8;
+              };
             };
             # anonymous get-only: direct file links work, no folder
             # browsing; admin keeps full rights
@@ -158,6 +173,9 @@ in {
               access = {
                 g = "*";
                 A = ["admin"];
+              };
+              flags = {
+                fk = 8;
               };
             };
           };
