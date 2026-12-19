@@ -62,7 +62,7 @@
 
   swapDevices = [
     {
-      device = "/dev/disk/by-uuid/2048ac7b-2d6a-4e0a-92ed-4aaf1c3a1027";
+      device = "/dev/disk/by-partuuid/7ce019fe-fe86-497a-98a6-e1b39398bbfe";
       randomEncryption.enable = true;
     }
   ];

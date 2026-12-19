@@ -7,6 +7,11 @@
 }: {
   users.users.user = {
     isNormalUser = true;
-    password = "verysecurepass";
+    extraGroups = ["wheel"];
+    hashedPasswordFile = config.sops.secrets."login/user".path;
+  };
+
+  sops.secrets."login/user" = {
+    sopsFile = ../secrets.yaml;
   };
 }
