@@ -39,39 +39,50 @@
     ];
     nixpkgsFor = forSystems (system: nixpkgs.legacyPackages.${system});
 
-    astrocontrol = import ./astrocontrol;
-    kiroshi = import ./kiroshi;
-    memory-hole = import ./memory-hole;
+    machines = {
+      astrocontrol = {
+        system = "aarch64-linux";
+        modules = [./astrocontrol];
+      };
+      kiroshi = {
+        system = "x86_64-linux";
+        modules = [./kiroshi];
+      };
+      memory-hole = {
+        system = "x86_64-linux";
+        modules = [./memory-hole];
+      };
+    };
   in {
+    nixosConfigurations =
+      nixpkgs.lib.mapAttrs
+      (_: machine:
+        nixpkgs.lib.nixosSystem {
+          inherit (machine) system modules;
+          specialArgs = {inherit inputs;};
+        })
+      machines;
+
     colmenaHive = colmena.lib.makeHive self.outputs.colmena;
 
-    colmena = {
-      meta = {
-        specialArgs = {inherit inputs;};
-        # this is the build platform
-        nixpkgs = nixpkgsFor."x86_64-linux";
-      };
+    colmena =
+      {
+        meta = {
+          specialArgs = {inherit inputs;};
+          # this is the build platform
+          nixpkgs = nixpkgsFor."x86_64-linux";
+        };
 
-      inherit astrocontrol kiroshi memory-hole;
-    };
+        defaults.imports = [./common/deploy.nix];
+      }
+      // nixpkgs.lib.mapAttrs (_: machine: {imports = machine.modules;}) machines;
 
-    packages = forSystems (system: let
-      pkgs = nixpkgsFor.${system};
-    in {
+    packages = forSystems (system: {
       astrocontrol-image = inputs.nixos-generators.nixosGenerate {
         inherit system;
         format = "sd-aarch64";
         specialArgs = {inherit inputs;};
-        modules = [
-          astrocontrol
-          # this is here to provide a dummy option that disregards deployment
-          # config consumed by colmena when building the sd-image
-          ({...}: {
-            options.deployment = pkgs.lib.mkOption {
-              type = pkgs.lib.types.anything;
-            };
-          })
-        ];
+        modules = machines.astrocontrol.modules;
       };
     });
 

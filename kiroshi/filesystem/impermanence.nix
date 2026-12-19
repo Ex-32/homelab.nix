@@ -17,9 +17,6 @@ in {
   environment.persistence."/persist" = {
     directories =
       [
-        "/home/admin"
-        "/home/user"
-
         "/etc/ssh"
         {
           directory = "/etc/secrets";
@@ -34,7 +31,6 @@ in {
         # features are enabled such as NetworkManagers connection data store and
         # libvirtd's VM image store
       ]
-      ++ (optional config.services.mullvad-vpn.enable "/etc/mullvad-vpn")
       ++ (optional config.networking.networkmanager.enable "/etc/NetworkManager/system-connections");
 
     files = [

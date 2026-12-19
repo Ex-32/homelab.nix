@@ -1,13 +1,9 @@
 {
-  name,
-  nodes,
   pkgs,
   lib,
   inputs,
   ...
 }: {
-  deployment.targetHost = "kiroshi";
-
   allowedUnfree = [
     "b43-firmware"
   ];

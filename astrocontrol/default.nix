@@ -1,13 +1,9 @@
 {
-  name,
-  nodes,
   pkgs,
   lib,
   inputs,
   ...
 }: {
-  deployment.targetHost = "astrocontrol";
-
   imports = [
     inputs.nixos-hardware.nixosModules.raspberry-pi-3
     ../common/base.nix

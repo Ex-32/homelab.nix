@@ -17,11 +17,6 @@
   };
 
   config = {
-    deployment = {
-      targetPort = lib.mkDefault 22;
-      targetUser = lib.mkDefault "admin";
-    };
-
     nix.settings = {
       experimental-features = ["nix-command" "flakes"];
       use-xdg-base-directories = true;
@@ -71,7 +66,6 @@
         wheelNeedsPassword = false;
       };
     };
-    deployment.privilegeEscalationCommand = ["doas" "-n" "--"];
 
     # cli utilities that any machine should have
     environment.systemPackages = [

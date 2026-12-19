@@ -25,7 +25,7 @@
       device = "tmpfs";
       fsType = "tmpfs";
       options = [
-        "size=100%"
+        "size=2G"
         "huge=within_size"
         "mode=755"
         "noatime"
@@ -33,7 +33,7 @@
       ];
     };
     "/boot" = {
-      device = "/dev/disk/by-uuid/097012a8-9518-40b6-b94f-23a602a07cda";
+      device = "/dev/disk/by-uuid/da030891-f7ce-4ead-b587-26410a08549e";
       fsType = "ext4";
       options = [
         "noatime"
@@ -43,7 +43,7 @@
       ];
     };
     "/boot/efi" = {
-      device = "/dev/disk/by-uuid/2860-11F4";
+      device = "/dev/disk/by-uuid/67E3-17ED";
       fsType = "vfat";
       options = [
         "fmask=0022"
@@ -55,10 +55,15 @@
       ];
     };
 
+    "/home" = required-dataset "rpool/encrypt/home";
     "/nix" = required-dataset "rpool/encrypt/nix";
     "/persist" = required-dataset "rpool/encrypt/persist";
   };
 
   swapDevices = [
+    {
+      device = "/dev/disk/by-uuid/2048ac7b-2d6a-4e0a-92ed-4aaf1c3a1027";
+      randomEncryption.enable = true;
+    }
   ];
 }

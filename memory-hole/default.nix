@@ -1,12 +1,8 @@
 {
-  name,
-  nodes,
   pkgs,
   lib,
   ...
 }: {
-  deployment.targetHost = "memory-hole";
-
   allowedUnfree = [
     "nvidia-x11"
   ];

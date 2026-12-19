@@ -6,7 +6,6 @@
   ...
 }: {
   allowedUnfree = [
-    "spotify"
   ];
 
   hardware = {
@@ -18,16 +17,16 @@
   };
 
   services = {
-    desktopManager.plasma6.enable = true;
-    displayManager = {
-      sddm = {
+    xserver = {
+      desktopManager.xfce = {
         enable = true;
-        wayland.enable = true;
-        autoNumlock = true;
+        enableXfwm = true;
+        enableWaylandSession = false;
       };
-      autoLogin = {
+      displayManager.lightdm = {
         enable = true;
-        user = "user";
+        greeters.gtk.enable = true;
+        background = "#2e2e2e";
       };
     };
     pipewire = {
@@ -46,9 +45,6 @@
 
   environment.systemPackages = with pkgs; [
     firefox
-    spotify
     vlc
-    wayland-utils
-    wl-clipboard
   ];
 }

@@ -23,6 +23,7 @@ in {
       };
       grub = {
         efiSupport = true;
+        efiInstallAsRemovable = lib.mkForce false;
         device = "nodev";
       };
     };
