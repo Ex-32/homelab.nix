@@ -58,6 +58,15 @@
     "/home" = required-dataset "rpool/encrypt/home";
     "/nix" = required-dataset "rpool/encrypt/nix";
     "/persist" = required-dataset "rpool/encrypt/persist";
+
+    "/tmp" = {
+      device = "rpool/encrypt/tmp";
+      fsType = "zfs";
+    };
+    "/var/tmp" = {
+      device = "rpool/encrypt/vartmp";
+      fsType = "zfs";
+    };
   };
 
   swapDevices = [
@@ -66,4 +75,41 @@
       randomEncryption.enable = true;
     }
   ];
+
+  systemd.services = let
+    zfs = "${config.boot.zfs.package}/bin/zfs";
+    umount = "${pkgs.util-linux}/bin/umount";
+    mountpoint = "${pkgs.util-linux}/bin/mountpoint";
+  in {
+    zfs-reset-tmp = {
+      description = "Roll back ephemeral ZFS /tmp datasets";
+
+      unitConfig.DefaultDependencies = false;
+
+      wantedBy = ["local-fs.target"];
+      before = ["tmp.mount" "var-tmp.mount"];
+      after = ["zfs-import.target"];
+
+      serviceConfig.Type = "oneshot";
+
+      script = ''
+        set -euo pipefail
+
+        reset() {
+          ds="$1"
+          mp="$2"
+
+          if ${mountpoint} -q "$mp"; then
+            echo "$mp is already mounted; skipping rollback of $ds"
+            return 0
+          fi
+
+          ${zfs} rollback -r "$ds@empty"
+        }
+
+        reset rpool/encrypt/tmp /tmp
+        reset rpool/encrypt/vartmp /var/tmp
+      '';
+    };
+  };
 }
