@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchgit,
+  fetchpatch,
   kernel,
   version ? "89b22ff90b86468b186706861dd18663562defa7",
   hash ? "sha256-5iDybAlRG5HldUA24L9+rSlgEiUPZg50K8IYC+Lie4U=",
@@ -15,6 +16,17 @@ stdenv.mkDerivation {
     rev = version;
     inherit hash;
   };
+
+  # PR #238: support the linked-list HDA jack table introduced in Linux
+  # 6.18.65/7.3.6 (backported "ALSA: hda: Use linked list for jack table").
+  # Pin the specific commit so unrelated PR/upstream changes are not pulled in.
+  patches = [
+    (fetchpatch {
+      name = "snd-hda-macbookpro-linked-list-jack-table.patch";
+      url = "https://github.com/giskarda/snd_hda_macbookpro/commit/cdb49479dd5449bd87b5d0f80524121642b7be9c.patch";
+      hash = "sha256-3pHKWnwAksELpESgVBaD2YHCvB8PYG6dGeXQwViEO6o=";
+    })
+  ];
 
   hardeningDisable = ["pic"];
   nativeBuildInputs = kernel.moduleBuildDependencies;
