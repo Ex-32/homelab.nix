@@ -13,5 +13,6 @@
 
   sops.secrets."login/user" = {
     sopsFile = ../secrets.yaml;
+    neededForUsers = true;
   };
 }

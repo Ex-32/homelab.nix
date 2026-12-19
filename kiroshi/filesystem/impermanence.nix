@@ -31,7 +31,10 @@ in {
         # features are enabled such as NetworkManagers connection data store and
         # libvirtd's VM image store
       ]
-      ++ (optional config.networking.networkmanager.enable "/etc/NetworkManager/system-connections");
+      ++ (optional config.hardware.bluetooth.enable "/var/lib/bluetooth/")
+      ++ (optional config.networking.networkmanager.enable "/etc/NetworkManager/system-connections")
+      ++ (optional config.services.colord.enable "/var/lib/colord")
+      ++ (optional config.services.tailscale.enable "/var/lib/tailscale");
 
     files = [
       "/etc/machine-id"

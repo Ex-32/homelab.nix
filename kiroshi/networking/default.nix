@@ -17,5 +17,10 @@
 
   services = {
     resolved.enable = true;
+
+    tailscale = {
+      enable = true;
+      openFirewall = true;
+    };
   };
 }
