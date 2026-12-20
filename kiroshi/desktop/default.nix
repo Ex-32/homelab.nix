@@ -30,6 +30,9 @@
         background = "#2e2e2e";
       };
     };
+
+    colord.enable = true;
+
     pipewire = {
       enable = true;
       alsa.enable = true;
@@ -47,5 +50,6 @@
   environment.systemPackages = with pkgs; [
     firefox
     vlc
+    xiccd
   ];
 }
