@@ -21,6 +21,9 @@ in {
       }
     ];
 
+    # Cap ZFS ARC to 2/8 GiB of RAM.
+    extraModprobeConfig = "options zfs zfs_arc_max=2147483648";
+
     initrd = {
       availableKernelModules = ["xhci_pci" "ehci_pci" "ahci" "usbhid" "usb_storage" "sd_mod" "sr_mod"];
       kernelModules = [];
@@ -36,6 +39,7 @@ in {
         efiSupport = true;
         efiInstallAsRemovable = lib.mkForce false;
         device = "nodev";
+        configurationLimit = 15;
       };
     };
 

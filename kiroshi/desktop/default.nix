@@ -45,6 +45,11 @@
 
   programs = {
     dconf.enable = true;
+
+    appimage = {
+      enable = true;
+      binfmt = true;
+    };
   };
 
   environment.systemPackages = with pkgs; [

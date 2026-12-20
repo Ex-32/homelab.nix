@@ -68,7 +68,9 @@
       fsType = "zfs";
     };
   };
-
+  # not a ton of ram means the only point in having swap is to cull unused
+  # pages somewhat aggressively, but on HDD we don't want to overdo it
+  boot.kernel.sysctl."vm.swappiness" = 10;
   swapDevices = [
     {
       device = "/dev/disk/by-partuuid/7ce019fe-fe86-497a-98a6-e1b39398bbfe";
