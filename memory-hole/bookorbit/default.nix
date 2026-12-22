@@ -77,6 +77,11 @@ in {
           environmentFile = "/run/secrets/envfile";
         };
 
+        systemd.services.bookorbit.path = [
+          pkgs.djvulibre
+          pkgs.util-linux
+        ];
+
         services.postgresql.dataDir = db-dir;
         systemd.tmpfiles.rules = [
           "d ${db-dir} 0700 postgres postgres -"
