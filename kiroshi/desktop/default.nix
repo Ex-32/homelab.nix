@@ -27,7 +27,7 @@
       displayManager.lightdm = {
         enable = true;
         greeters.gtk.enable = true;
-        background = "#2e2e2e";
+        background = "#777777";
       };
     };
 
@@ -53,7 +53,12 @@
   };
 
   environment.systemPackages = with pkgs; [
+    darktable
     firefox
+    gh
+    git
+    gram
+    lazygit
     vlc
     xiccd
   ];
