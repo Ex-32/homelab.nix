@@ -14,6 +14,11 @@
       "books.catgirl.red" = "bookorbit";
       "copyparty.catgirl.red" = "copyparty";
       "jellyfin.catgirl.red" = "jellyfin";
+
+      "books.astrocontrol.net" = "bookorbit";
+      "files.astrocontrol.net" = "copyparty";
+      "video.astrocontrol.net" = "jellyfin";
+      # "cloud.astrocontrol.net" = "nextcloud";
     };
 
     genRoutes =
