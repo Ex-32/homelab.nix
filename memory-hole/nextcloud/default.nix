@@ -54,7 +54,13 @@ in {
         pkgs,
         lib,
         ...
-      }: {
+      }: let
+        nextcloud = globalConfig.webService.nextcloud;
+        collabora = globalConfig.webService.collabora;
+        nextcloud-internal-url = "http://${nextcloud.localIP}:${toString nextcloud.internalPort}";
+        collabora-internal-url = "http://${collabora.localIP}:${toString collabora.internalPort}";
+        collabora-domain = "office.astrocontrol.net";
+      in {
         imports = [
           ../container
           globalConfig.webService.nextcloud.module
@@ -72,6 +78,10 @@ in {
           enable = true;
           package = pkgs.nextcloud35;
 
+          extraApps = {
+            inherit (pkgs.nextcloud35Packages.apps) richdocuments;
+          };
+
           home = home-dir;
           # this controls where config is and where data would be if not overridden
           datadir = home-dir;
@@ -84,15 +94,17 @@ in {
           database.createLocally = true;
 
           settings = {
+            allow_local_remote_servers = true;
             trusted_domains = [
               domain
               "memory-hole.tail3782b9.ts.net"
+              nextcloud.localIP
+              "${nextcloud.localIP}:${toString nextcloud.internalPort}"
             ];
             trusted_proxies = [
               globalConfig.webService.nextcloud.hostIP
             ];
             "overwrite.cli.url" = "https://${domain}";
-            overwriteprotocol = "https";
           };
         };
 
@@ -103,6 +115,23 @@ in {
         systemd.tmpfiles.rules = [
           "d ${db-dir} 0700 postgres postgres -"
         ];
+
+        systemd.services.nextcloud-richdocuments-config = {
+          description = "Configure Nextcloud Office with Collabora";
+          wantedBy = ["multi-user.target"];
+          wants = ["nextcloud-setup.service"];
+          after = ["nextcloud-setup.service"];
+          path = [config.services.nextcloud.occ];
+          serviceConfig = {
+            Type = "oneshot";
+            User = "nextcloud";
+          };
+          script = ''
+            nextcloud-occ config:app:set richdocuments wopi_url --value="${collabora-internal-url}"
+            nextcloud-occ config:app:set richdocuments public_wopi_url --value="https://${collabora-domain}"
+            nextcloud-occ config:app:set richdocuments wopi_callback_url --value="${nextcloud-internal-url}"
+          '';
+        };
 
         system.stateVersion = globalConfig.system.stateVersion;
       };

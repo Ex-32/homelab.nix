@@ -19,6 +19,7 @@
       "files.astrocontrol.net" = "copyparty";
       "video.astrocontrol.net" = "jellyfin";
       "cloud.astrocontrol.net" = "nextcloud";
+      "office.astrocontrol.net" = "collabora";
     };
 
     genRoutes =

@@ -11,6 +11,7 @@
     ../common/base.nix
     ./bookorbit
     ./boot
+    ./collabora
     ./copyparty
     ./filesystem
     ./immich
