@@ -84,7 +84,7 @@ in {
           package = pkgs.nextcloud35;
 
           extraApps = {
-            inherit (pkgs.nextcloud35Packages.apps) richdocuments;
+            inherit (pkgs.nextcloud35Packages.apps) richdocuments calendar contacts tasks;
           };
 
           home = home-dir;
