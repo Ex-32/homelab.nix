@@ -17,6 +17,11 @@ in {
     id = 5;
   };
 
+  systemd.services."container@nextcloud" = {
+    wants = ["container@collabora.service"];
+    after = ["container@collabora.service"];
+  };
+
   containers.nextcloud = {
     autoStart = true;
     ephemeral = true;
@@ -59,6 +64,7 @@ in {
         collabora = globalConfig.webService.collabora;
         nextcloud-internal-url = "http://${nextcloud.localIP}:${toString nextcloud.internalPort}";
         collabora-internal-url = "http://${collabora.localIP}:${toString collabora.internalPort}";
+        collabora-domain = "office.astrocontrol.net";
       in {
         imports = [
           ../container
@@ -116,25 +122,21 @@ in {
         ];
 
         systemd.services.nextcloud-richdocuments-config = {
-          description = "Configure Nextcloud Office with Collabora";
+          description = "Configure Nextcloud Office";
           wantedBy = ["multi-user.target"];
           wants = ["nextcloud-setup.service"];
           after = ["nextcloud-setup.service"];
-          path = [config.services.nextcloud.occ pkgs.curl pkgs.coreutils];
+          path = [config.services.nextcloud.occ];
           serviceConfig = {
             Type = "oneshot";
             User = "nextcloud";
           };
           script = ''
-            i=0
-            while [ "$i" -lt 30 ]; do
-              if curl -fsS --max-time 2 "${collabora-internal-url}/hosting/capabilities" >/dev/null 2>&1; then
-                break
-              fi
-              i=$((i + 1))
-              sleep 2
-            done
+            nextcloud-occ config:app:set richdocuments wopi_url --value="${collabora-internal-url}"
+            nextcloud-occ config:app:set richdocuments public_wopi_url --value="https://${collabora-domain}"
+            nextcloud-occ config:app:set richdocuments wopi_callback_url --value="${nextcloud-internal-url}"
 
+            # Populate the discovery/capabilities cache used by the New menu.
             nextcloud-occ richdocuments:activate-config \
               --wopi-url "${collabora-internal-url}" \
               --callback-url "${nextcloud-internal-url}"
