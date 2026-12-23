@@ -21,6 +21,7 @@
     ./samba
     ./stash
     ./syncthing
+    ./nextcloud
   ];
 
   users = {

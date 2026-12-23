@@ -18,7 +18,7 @@
       "books.astrocontrol.net" = "bookorbit";
       "files.astrocontrol.net" = "copyparty";
       "video.astrocontrol.net" = "jellyfin";
-      # "cloud.astrocontrol.net" = "nextcloud";
+      "cloud.astrocontrol.net" = "nextcloud";
     };
 
     genRoutes =
