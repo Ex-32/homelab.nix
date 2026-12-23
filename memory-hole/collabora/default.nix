@@ -48,16 +48,19 @@ in {
           jvmOptions = ["-Xmx1g"];
         };
 
-        systemd.services.coolwsd = {
-          # LibreOffice looks up hunspell dictionaries through DICPATH.
-          # They live in the Nix store, which is mounted inside the Collabora jail.
-          environment.DICPATH = lib.concatStringsSep ":" (
-            map (dict: "${dict}/share/hunspell") [
-              pkgs.hunspellDicts.en_US
-              pkgs.hunspellDicts."en_GB-ise"
-            ]
-          );
+        # LibreOffice inside the Collabora jail looks for hunspell dictionaries
+        # in /usr/share/hunspell. Put them into the systemplate the jails use.
+        systemd.services.coolwsd-systemplate-setup.postStart = ''
+          ${pkgs.coreutils}/bin/install -d -m 0755 /var/lib/cool/systemplate/usr/share/hunspell
+          ${pkgs.coreutils}/bin/install -m 0644 \
+            ${pkgs.hunspellDicts.en_US}/share/hunspell/en_US.dic \
+            ${pkgs.hunspellDicts.en_US}/share/hunspell/en_US.aff \
+            ${pkgs.hunspellDicts."en_GB-ise"}/share/hunspell/en_GB.dic \
+            ${pkgs.hunspellDicts."en_GB-ise"}/share/hunspell/en_GB.aff \
+            /var/lib/cool/systemplate/usr/share/hunspell/
+        '';
 
+        systemd.services.coolwsd = {
           wants = ["languagetool.service"];
           after = ["languagetool.service"];
         };
