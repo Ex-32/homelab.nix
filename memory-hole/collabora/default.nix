@@ -48,6 +48,18 @@ in {
           jvmOptions = ["-Xmx1g"];
         };
 
+        # The upstream systemplate script assumes cpio/ldd/findutils are on PATH,
+        # but the NixOS module does not add them.
+        systemd.services.coolwsd-systemplate-setup.path = with pkgs; [
+          coreutils
+          cpio
+          findutils
+          gawk
+          glibc.bin
+          gnugrep
+          gnused
+        ];
+
         # LibreOffice inside the Collabora jail looks for hunspell dictionaries
         # in /usr/share/hunspell. Put them into the systemplate the jails use.
         systemd.services.coolwsd-systemplate-setup.postStart = ''
