@@ -120,12 +120,21 @@ in {
           wantedBy = ["multi-user.target"];
           wants = ["nextcloud-setup.service"];
           after = ["nextcloud-setup.service"];
-          path = [config.services.nextcloud.occ];
+          path = [config.services.nextcloud.occ pkgs.curl pkgs.coreutils];
           serviceConfig = {
             Type = "oneshot";
             User = "nextcloud";
           };
           script = ''
+            i=0
+            while [ "$i" -lt 30 ]; do
+              if curl -fsS --max-time 2 "${collabora-internal-url}/hosting/capabilities" >/dev/null 2>&1; then
+                break
+              fi
+              i=$((i + 1))
+              sleep 2
+            done
+
             nextcloud-occ richdocuments:activate-config \
               --wopi-url "${collabora-internal-url}" \
               --callback-url "${nextcloud-internal-url}"
