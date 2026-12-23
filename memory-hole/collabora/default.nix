@@ -41,6 +41,27 @@ in {
         nixpkgs.config.allowUnfreePredicate = pkg:
           builtins.elem (lib.getName pkg) unfree-fonts;
 
+        # Local grammar checker; Collabora calls it over loopback.
+        services.languagetool = {
+          enable = true;
+          port = 8081;
+          jvmOptions = ["-Xmx1g"];
+        };
+
+        systemd.services.coolwsd = {
+          # LibreOffice looks up hunspell dictionaries through DICPATH.
+          # They live in the Nix store, which is mounted inside the Collabora jail.
+          environment.DICPATH = lib.concatStringsSep ":" (
+            map (dict: "${dict}/share/hunspell") [
+              pkgs.hunspellDicts.en_US
+              pkgs.hunspellDicts."en_GB-ise"
+            ]
+          );
+
+          wants = ["languagetool.service"];
+          after = ["languagetool.service"];
+        };
+
         services.collabora-online = {
           enable = true;
           port = globalConfig.webService.collabora.internalPort;
@@ -58,6 +79,10 @@ in {
             admin_console.enable = false;
             net.content_security_policy =
               "frame-ancestors https://${nextcloud-domain} https://${globalConfig.networking.fqdn}:${toString nextcloud.httpsPort};";
+            languagetool = {
+              enabled = true;
+              base_url = "http://127.0.0.1:8081/v2";
+            };
           };
         };
 
