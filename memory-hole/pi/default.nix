@@ -12,9 +12,8 @@
     external = "31416";
   };
 in {
-  # FIXME: don't hardcode this
   services.caddy.virtualHosts = {
-    "https://memory-hole.tail3782b9.ts.net:${stats-port.external}" = {
+    "https://${config.networking.fqdn}:${stats-port.external}" = {
       extraConfig = ''
         reverse_proxy 127.0.0.1:${stats-port.internal}
       '';

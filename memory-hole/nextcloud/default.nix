@@ -102,7 +102,7 @@ in {
             allow_local_remote_servers = true;
             trusted_domains = [
               domain
-              "memory-hole.tail3782b9.ts.net"
+              globalConfig.networking.fqdn
               nextcloud.localIP
               "${nextcloud.localIP}:${toString nextcloud.internalPort}"
             ];
@@ -126,15 +126,21 @@ in {
           wantedBy = ["multi-user.target"];
           wants = ["nextcloud-setup.service"];
           after = ["nextcloud-setup.service"];
-          path = [config.services.nextcloud.occ];
+          path = [config.services.nextcloud.occ pkgs.curl pkgs.coreutils];
           serviceConfig = {
-            Type = "oneshot";
+            # Keep this off the boot critical path: save the endpoint config
+            # immediately, then wait for Collabora in the background.
+            Type = "simple";
             User = "nextcloud";
           };
           script = ''
             nextcloud-occ config:app:set richdocuments wopi_url --value="${collabora-internal-url}"
             nextcloud-occ config:app:set richdocuments public_wopi_url --value="https://${collabora-domain}"
             nextcloud-occ config:app:set richdocuments wopi_callback_url --value="${nextcloud-internal-url}"
+
+            until curl -fsS --max-time 2 "${collabora-internal-url}/hosting/discovery" >/dev/null 2>&1; do
+              sleep 2
+            done
 
             # Populate the discovery/capabilities cache used by the New menu.
             nextcloud-occ richdocuments:activate-config \

@@ -6,6 +6,7 @@
   ...
 }: let
   domain = "office.astrocontrol.net";
+  nextcloud-domain = "cloud.astrocontrol.net";
   unfree-fonts = [
     "corefonts"
     "vista-fonts"
@@ -55,6 +56,8 @@ in {
             ssl.enable = false;
             ssl.termination = true;
             admin_console.enable = false;
+            net.content_security_policy =
+              "frame-ancestors https://${nextcloud-domain} https://${globalConfig.networking.fqdn}:${toString nextcloud.httpsPort};";
           };
         };
 

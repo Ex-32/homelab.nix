@@ -104,7 +104,7 @@ in {
             LISTEN_ADDR = "0.0.0.0:${toString globalConfig.webService.miniflux.internalPort}";
 
             # must match the caddy vhost in ../networking/containers.nix
-            BASE_URL = "https://memory-hole.tail3782b9.ts.net:${toString globalConfig.webService.miniflux.httpsPort}";
+            BASE_URL = "https://${globalConfig.networking.fqdn}:${toString globalConfig.webService.miniflux.httpsPort}";
             # secure cookies: fine behind the tailscale TLS vhost, but it means
             # the auto-generated plain-HTTP vhost (:8004) can't log in
             HTTPS = "1";

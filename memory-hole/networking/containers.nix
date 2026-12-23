@@ -5,8 +5,7 @@
   nixpkgs,
   ...
 }: let
-  hostName = "memory-hole";
-  domain = "tail3782b9.ts.net";
+  fqdn = config.networking.fqdn;
 in {
   options = let
     inherit (lib) types;
@@ -129,7 +128,7 @@ in {
       caddy = let
         webForwards2virtualHosts = serv: [
           {
-            name = "${hostName}.${domain}:${toString serv.httpsPort}";
+            name = "${fqdn}:${toString serv.httpsPort}";
             value = {
               extraConfig = ''
                 reverse_proxy ${serv.localIP}:${toString serv.internalPort}
