@@ -59,7 +59,6 @@ in {
         collabora = globalConfig.webService.collabora;
         nextcloud-internal-url = "http://${nextcloud.localIP}:${toString nextcloud.internalPort}";
         collabora-internal-url = "http://${collabora.localIP}:${toString collabora.internalPort}";
-        collabora-domain = "office.astrocontrol.net";
       in {
         imports = [
           ../container
@@ -127,9 +126,9 @@ in {
             User = "nextcloud";
           };
           script = ''
-            nextcloud-occ config:app:set richdocuments wopi_url --value="${collabora-internal-url}"
-            nextcloud-occ config:app:set richdocuments public_wopi_url --value="https://${collabora-domain}"
-            nextcloud-occ config:app:set richdocuments wopi_callback_url --value="${nextcloud-internal-url}"
+            nextcloud-occ richdocuments:activate-config \
+              --wopi-url "${collabora-internal-url}" \
+              --callback-url "${nextcloud-internal-url}"
           '';
         };
 
