@@ -137,6 +137,7 @@ in {
             nextcloud-occ config:app:set richdocuments wopi_url --value="${collabora-internal-url}"
             nextcloud-occ config:app:set richdocuments public_wopi_url --value="https://${collabora-domain}"
             nextcloud-occ config:app:set richdocuments wopi_callback_url --value="${nextcloud-internal-url}"
+            nextcloud-occ config:app:set richdocuments wopi_allowlist --value="${collabora.localIP}"
 
             until curl -fsS --max-time 2 "${collabora-internal-url}/hosting/discovery" >/dev/null 2>&1; do
               sleep 2
