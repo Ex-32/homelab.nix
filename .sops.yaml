@@ -3,7 +3,7 @@ keys:
  - &host_astrocontrol age1elye06xqt69qezg3drhymdu0drcx23hkj9y5gy9656y4nvw4l4eqzg99y4
  - &host_kiroshi age1ch6r97z6fpqpnm8e5damczp794upq5f6x5z0xl7n8hw5utklud3qpmkjtp
  - &host_memory_hole age1d2kx69cg6ayhuvhwlyq682ddaf20zfs6k0thhjeq77rtrw80qs6q7wqe99
- - &host_parlor age1kjya0yyz4sqg4fdxcxtz2evlvda3xjk8dlmz9pkz69kus24v8yxqt8gtcd
+ - &host_parlor age1cm664anjuhv9ss3yhmyzru8kpfhv2h4snl2fz3j9qvdl04y9rqmsjfhz8t
 creation_rules:
  - path_regex: common/secrets\.yaml
    key_groups:
