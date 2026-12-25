@@ -8,6 +8,7 @@
     ../common/base.nix
     ./boot
     ./filesystem
+    ./gpu
     ./networking
   ];
 
