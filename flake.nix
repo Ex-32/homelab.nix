@@ -56,6 +56,10 @@
         system = "x86_64-linux";
         modules = [./parlor];
       };
+      relic = {
+        system = "x86_64-linux";
+        modules = [./relic];
+      };
     };
   in {
     nixosConfigurations =
