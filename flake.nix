@@ -52,6 +52,10 @@
         system = "x86_64-linux";
         modules = [./memory-hole];
       };
+      parlor = {
+        system = "x86_64-linux";
+        modules = [./parlor];
+      };
     };
   in {
     nixosConfigurations =
