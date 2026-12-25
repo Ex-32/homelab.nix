@@ -40,7 +40,9 @@
     modesetting.enable = false;
     nvidiaSettings = false;
     videoAcceleration = false;
-    nvidiaPersistenced = true;
+    # Persistenced retries a failed GPU init every 60s, turning a broken GPU
+    # into a ~1min hang for nvidia-smi and a dmesg error loop.
+    nvidiaPersistenced = false;
   };
 
   # Required to enable hardware.nvidia even without an X server.
@@ -50,6 +52,9 @@
   # to boot.kernelModules. nvidia-uvm is loaded afterwards via the module's
   # softdep rule.
   boot.kernelModules = ["nvidia"];
+
+  # Headless compute does not need KMS/DRM. udev auto-loads these otherwise.
+  boot.blacklistedKernelModules = ["nvidia_drm" "nvidia_modeset"];
 
   # CUDA 13.x dropped Pascal. Keep the default CUDA package set on 12.x
   # (currently 12.9) so CUDA-enabled packages also target the GP100.
