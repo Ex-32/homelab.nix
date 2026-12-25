@@ -56,6 +56,14 @@
   # Headless compute does not need KMS/DRM. udev auto-loads these otherwise.
   boot.blacklistedKernelModules = ["nvidia_drm" "nvidia_modeset"];
 
+  # Diagnostic workarounds for the GP100 Xid 62 PMU halt at RmInitAdapter.
+  # NVIDIA documents NVreg_EnableMSI=0 for initialization failures; ASPM
+  # power management can also disrupt older Pascal cards on some root ports.
+  boot.extraModprobeConfig = ''
+    options nvidia NVreg_EnableMSI=0
+  '';
+  boot.kernelParams = ["pcie_aspm=off"];
+
   # CUDA 13.x dropped Pascal. Keep the default CUDA package set on 12.x
   # (currently 12.9) so CUDA-enabled packages also target the GP100.
   nixpkgs.overlays = [
