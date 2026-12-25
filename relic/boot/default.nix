@@ -13,15 +13,14 @@
       supportedFilesystems = ["zfs"];
     };
 
-    # EFI vars don't seem to work :/
     loader = {
       efi = {
-        canTouchEfiVariables = false;
+        canTouchEfiVariables = true;
         efiSysMountPoint = "/boot/efi";
       };
       grub = {
         efiSupport = true;
-        efiInstallAsRemovable = true;
+        useOSProber = true;
         device = "nodev";
         configurationLimit = 15;
       };
