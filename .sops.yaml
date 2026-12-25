@@ -4,6 +4,7 @@ keys:
  - &host_kiroshi age1ch6r97z6fpqpnm8e5damczp794upq5f6x5z0xl7n8hw5utklud3qpmkjtp
  - &host_memory_hole age1d2kx69cg6ayhuvhwlyq682ddaf20zfs6k0thhjeq77rtrw80qs6q7wqe99
  - &host_parlor age1cm664anjuhv9ss3yhmyzru8kpfhv2h4snl2fz3j9qvdl04y9rqmsjfhz8t
+ - &host_relic age1xkkma2jcdj2x65fkxa9t8jnh0v9550yssp3dvz3zvw6lxdtl7unsfyp3r4
 creation_rules:
  - path_regex: common/secrets\.yaml
    key_groups:
@@ -13,6 +14,7 @@ creation_rules:
      - *host_kiroshi
      - *host_memory_hole
      - *host_parlor
+     - *host_relic
  - path_regex: memory-hole/secrets\.yaml
    key_groups:
    - age:
