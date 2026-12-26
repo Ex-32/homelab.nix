@@ -10,6 +10,7 @@
     "nvidia-kernel-modules"
     "cuda-merged"
     "cccl"
+    "cudnn"
     "cuda_cccl"
     "cuda_crt"
     "cuda_cudart"

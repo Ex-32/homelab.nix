@@ -23,6 +23,7 @@ in {
         }
 
         "/var/lib/nixos"
+        "/var/lib/comfyui"
         "/var/log"
         # below we use the `config` variable to introspect the state of this
         # config as defined by other parts of the flake, this allows conditional

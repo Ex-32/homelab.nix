@@ -7,6 +7,7 @@
   imports = [
     ../common/base.nix
     ./boot
+    ./comfyui
     ./filesystem
     ./gpu
     ./networking
