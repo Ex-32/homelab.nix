@@ -60,7 +60,7 @@
   # NVIDIA documents NVreg_EnableMSI=0 for initialization failures; ASPM
   # power management can also disrupt older Pascal cards on some root ports.
   boot.extraModprobeConfig = ''
-    options nvidia NVreg_EnableMSI=0
+    options nvidia NVreg_EnableMSI=0 NVreg_NvLinkDisable=1
   '';
   boot.kernelParams = ["pcie_aspm=off"];
 
